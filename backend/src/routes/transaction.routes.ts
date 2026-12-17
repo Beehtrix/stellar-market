@@ -374,13 +374,13 @@ router.get(
         }
       }
 
-      if (minAmount || maxAmount) {
+      if (minAmount !== undefined || maxAmount !== undefined) {
         where.amount = {};
-        if (minAmount) {
-          where.amount.gte = minAmount;
+        if (minAmount !== undefined) {
+          where.amount.gte = Number(minAmount);
         }
-        if (maxAmount) {
-          where.amount.lte = maxAmount;
+        if (maxAmount !== undefined) {
+          where.amount.lte = Number(maxAmount);
         }
       }
 
@@ -501,12 +501,12 @@ router.get(
         }
       }
 
-      if (minAmount || maxAmount) {
+      if (minAmount !== undefined || maxAmount !== undefined) {
         where.amount = {};
-        if (minAmount) {
+        if (minAmount !== undefined) {
           where.amount.gte = Number(minAmount);
         }
-        if (maxAmount) {
+        if (maxAmount !== undefined) {
           where.amount.lte = Number(maxAmount);
         }
       }

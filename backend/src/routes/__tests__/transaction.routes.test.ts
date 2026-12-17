@@ -254,6 +254,74 @@ describe("Transaction Routes", () => {
         }),
       );
     });
+
+    it("should apply an explicit minAmount of 0 instead of dropping it", async () => {
+      mockPrisma.user.findUnique.mockResolvedValue({
+        id: "user123",
+        walletAddress: "GTEST123",
+      });
+      mockPrisma.transaction.findMany.mockResolvedValue([]);
+      mockPrisma.transaction.count.mockResolvedValue(0);
+
+      const response = await request(app)
+        .get("/api/transactions")
+        .query({ minAmount: "0", maxAmount: "50" });
+
+      expect(response.status).toBe(200);
+      expect(mockPrisma.transaction.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: expect.objectContaining({
+            amount: { gte: 0, lte: 50 },
+          }),
+        }),
+      );
+    });
+
+    it("should apply an explicit maxAmount of 0 instead of dropping it", async () => {
+      mockPrisma.user.findUnique.mockResolvedValue({
+        id: "user123",
+        walletAddress: "GTEST123",
+      });
+      mockPrisma.transaction.findMany.mockResolvedValue([]);
+      mockPrisma.transaction.count.mockResolvedValue(0);
+
+      const response = await request(app)
+        .get("/api/transactions")
+        .query({ maxAmount: "0" });
+
+      expect(response.status).toBe(200);
+      expect(mockPrisma.transaction.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: expect.objectContaining({
+            amount: { lte: 0 },
+          }),
+        }),
+      );
+    });
+  });
+
+  describe("GET /api/transactions/history", () => {
+    it("should apply an explicit minAmount of 0 instead of dropping it", async () => {
+      mockPrisma.user.findUnique.mockResolvedValue({
+        id: "user123",
+        walletAddress: "GTEST123",
+      });
+      mockPrisma.transaction.findMany.mockResolvedValue([]);
+      mockPrisma.transaction.count.mockResolvedValue(0);
+
+      const response = await request(app)
+        .get("/api/transactions/history")
+        .query({ minAmount: "0", maxAmount: "0" });
+
+      expect(response.status).toBe(200);
+      expect(mockPrisma.transaction.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: expect.objectContaining({
+            amount: { gte: 0, lte: 0 },
+          }),
+        }),
+      );
+    });
   });
 
   describe("GET /api/transactions/job/:jobId", () => {
